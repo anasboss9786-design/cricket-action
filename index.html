@@ -1,0 +1,2253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ProCricket Insight - Premium cricket news, analysis, and insights from around the world">
+    <meta name="keywords" content="cricket, news, IPL, match analysis, player spotlight, cricket blog">
+    <meta name="author" content="ProCricket Insight">
+    <meta property="og:title" content="ProCricket Insight - Premier Cricket News & Analysis">
+    <meta property="og:description" content="Breaking cricket news, in-depth match analysis, player spotlights, and IPL coverage">
+    <meta property="og:type" content="website">
+    <title>ProCricket Insight - Premier Cricket News & Analysis</title>
+    <style>
+        :root {
+            --dark-bg: #0f172a;
+            --dark-card: #1e293b;
+            --dark-text: #f1f5f9;
+            --dark-secondary: #94a3b8;
+            --accent-green: #10b981;
+            --accent-green-light: #34d399;
+            --accent-green-dark: #047857;
+            --border-color: #334155;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            --transition: all 0.3s ease;
+        }
+
+        .dark-mode {
+            --dark-bg: #0a0f1d;
+            --dark-card: #141d2f;
+            --dark-text: #e2e8f0;
+            --dark-secondary: #64748b;
+            --accent-green: #0da27e;
+            --accent-green-light: #14b8a6;
+            --accent-green-dark: #065f46;
+            --border-color: #2c3a52;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--dark-text);
+            line-height: 1.6;
+            transition: var(--transition);
+        }
+
+        /* Navigation Styles */
+        nav {
+            background-color: rgba(15, 23, 42, 0.95);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--accent-green);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo span {
+            color: var(--dark-text);
+        }
+
+        .logo-icon {
+            margin-right: 8px;
+            font-size: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--dark-text);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.05rem;
+            transition: var(--transition);
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .nav-links a:hover, 
+        .nav-links a.active {
+            color: var(--accent-green);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-green);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .search-btn, .dark-mode-toggle {
+            background: none;
+            border: none;
+            color: var(--dark-text);
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .search-btn:hover, 
+        .dark-mode-toggle:hover {
+            background-color: var(--dark-card);
+            color: var(--accent-green);
+        }
+
+        .hamburger {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--dark-text);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(15, 23, 42, 0.85), rgba(6, 28, 20, 0.9)), url('https://placehold.co/1200x600/0f172a/10b981?text=Cricket+Match') center/cover no-repeat;
+            height: 85vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            margin-bottom: 3rem;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(to right, var(--accent-green), var(--accent-green-light));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            max-width: 800px;
+            margin-bottom: 2rem;
+            color: var(--dark-secondary);
+        }
+
+        .breaking-badge {
+            background: linear-gradient(45deg, var(--accent-green), var(--accent-green-light));
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(45deg, var(--accent-green), var(--accent-green-dark));
+            color: white;
+            padding: 12px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            border: 2px solid var(--accent-green);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.6);
+            background: linear-gradient(45deg, var(--accent-green-light), var(--accent-green));
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--accent-green);
+            margin-left: 15px;
+        }
+
+        .btn-outline:hover {
+            background: rgba(16, 185, 129, 0.15);
+        }
+
+        /* Section Styling */
+        .container {
+            width: 90%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem 0;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60%;
+            height: 4px;
+            background: var(--accent-green);
+            border-radius: 2px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .view-all {
+            color: var(--accent-green);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+        }
+
+        .view-all:hover {
+            color: var(--accent-green-light);
+            transform: translateX(5px);
+        }
+
+        .view-all::after {
+            content: '→';
+            margin-left: 5px;
+            font-weight: bold;
+        }
+
+        /* Grid Layout */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .card {
+            background-color: var(--dark-card);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        .card-img {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .card-category {
+            display: inline-block;
+            background-color: rgba(16, 185, 129, 0.15);
+            color: var(--accent-green);
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+
+        .card-title a {
+            color: var(--dark-text);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .card-title a:hover {
+            color: var(--accent-green);
+        }
+
+        .card-excerpt {
+            color: var(--dark-secondary);
+            margin: 10px 0;
+            font-size: 0.95rem;
+        }
+
+        .card-meta {
+            display: flex;
+            justify-content: space-between;
+            color: var(--dark-secondary);
+            font-size: 0.85rem;
+            margin-top: 15px;
+            border-top: 1px solid var(--border-color);
+            padding-top: 12px;
+        }
+
+        /* IPL Special Section */
+        .ipl-section {
+            background: linear-gradient(rgba(6, 28, 20, 0.9), rgba(15, 23, 42, 0.95)), url('https://placehold.co/1200x400/0a0f1d/10b981?text=IPL+2026') center/cover no-repeat;
+            border-radius: 16px;
+            padding: 3rem;
+            margin: 3rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ipl-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.15) 0%, rgba(6, 28, 20, 0) 70%);
+            z-index: 0;
+        }
+
+        .ipl-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .ipl-title {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(to right, var(--accent-green), var(--accent-green-light));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .ipl-countdown {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .countdown-item {
+            text-align: center;
+        }
+
+        .countdown-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent-green);
+        }
+
+        .countdown-label {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Match Analysis */
+        .analysis-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .analysis-card {
+            background-color: var(--dark-card);
+            border-radius: 12px;
+            padding: 1.8rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-left: 4px solid var(--accent-green);
+        }
+
+        .analysis-card:hover {
+            transform: translateX(10px);
+            border-left: 4px solid var(--accent-green-light);
+        }
+
+        .analysis-title {
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .analysis-title::before {
+            content: '★';
+            margin-right: 10px;
+            color: var(--accent-green);
+        }
+
+        .analysis-content {
+            color: var(--dark-secondary);
+            line-height: 1.7;
+        }
+
+        /* Player Spotlight */
+        .spotlight-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2.5rem;
+            margin-top: 2rem;
+        }
+
+        .player-card {
+            background-color: var(--dark-card);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .player-card:hover {
+            transform: scale(1.03);
+        }
+
+        .player-img {
+            height: 280px;
+            width: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .player-name {
+            font-size: 1.6rem;
+            margin: 15px 0 5px;
+        }
+
+        .player-team {
+            color: var(--accent-green);
+            font-weight: 500;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .player-stats {
+            padding: 15px;
+            background-color: rgba(0, 0, 0, 0.2);
+            border-top: 1px solid var(--border-color);
+        }
+
+        .stat-item {
+            margin: 8px 0;
+            font-size: 0.95rem;
+        }
+
+        .stat-label {
+            color: var(--dark-secondary);
+        }
+
+        .stat-value {
+            font-weight: 600;
+            color: var(--accent-green);
+        }
+
+        /* Newsletter Section */
+        .newsletter {
+            background-color: var(--dark-card);
+            border-radius: 16px;
+            padding: 3rem;
+            text-align: center;
+            margin: 4rem 0;
+            box-shadow: var(--shadow);
+        }
+
+        .newsletter h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .newsletter p {
+            color: var(--dark-secondary);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            font-size: 1.1rem;
+        }
+
+        .newsletter-form {
+            display: flex;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 50px 0 0 50px;
+            background-color: rgba(0, 0, 0, 0.3);
+            color: var(--dark-text);
+            font-size: 1rem;
+        }
+
+        .newsletter-form input::placeholder {
+            color: var(--dark-secondary);
+        }
+
+        .newsletter-form button {
+            background: linear-gradient(45deg, var(--accent-green), var(--accent-green-dark));
+            color: white;
+            border: none;
+            padding: 0 25px;
+            border-radius: 0 50px 50px 0;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .newsletter-form button:hover {
+            background: linear-gradient(45deg, var(--accent-green-light), var(--accent-green));
+        }
+
+        /* Sidebar Layout */
+        .main-content {
+            display: grid;
+            grid-template-columns: 3fr 1fr;
+            gap: 2.5rem;
+            margin-top: 2rem;
+        }
+
+        .sidebar .card {
+            margin-bottom: 2rem;
+        }
+
+        .sidebar-title {
+            font-size: 1.6rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .trending-list {
+            list-style: none;
+        }
+
+        .trending-item {
+            display: flex;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .trending-item:last-child {
+            border-bottom: none;
+        }
+
+        .trending-img {
+            width: 70px;
+            height: 70px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-right: 15px;
+        }
+
+        .trending-content h4 {
+            font-size: 1.05rem;
+            margin-bottom: 5px;
+        }
+
+        .trending-content a {
+            color: var(--dark-text);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .trending-content a:hover {
+            color: var(--accent-green);
+        }
+
+        .trending-meta {
+            font-size: 0.8rem;
+            color: var(--dark-secondary);
+        }
+
+        .ad-banner {
+            background-color: rgba(0, 0, 0, 0.3);
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            margin: 25px 0;
+            border: 1px dashed var(--accent-green);
+        }
+
+        .ad-text {
+            color: var(--dark-secondary);
+            font-style: italic;
+        }
+
+        /* Footer Styles */
+        footer {
+            background-color: rgba(10, 15, 29, 0.95);
+            padding: 4rem 10% 2rem;
+            margin-top: 3rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .footer-col h3 {
+            font-size: 1.6rem;
+            margin-bottom: 1.8rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background-color: var(--accent-green);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: var(--dark-secondary);
+            text-decoration: none;
+            transition: var(--transition);
+            display: block;
+            padding: 5px 0;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-green);
+            transform: translateX(5px);
+        }
+
+        .footer-about p {
+            color: var(--dark-secondary);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(16, 185, 129, 0.15);
+            color: var(--accent-green);
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background-color: var(--accent-green);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 25px;
+            border-top: 1px solid var(--border-color);
+            color: var(--dark-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* Search Modal */
+        .search-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.85);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .search-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .search-container {
+            background-color: var(--dark-card);
+            width: 90%;
+            max-width: 600px;
+            border-radius: 16px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            position: relative;
+            transform: translateY(20px);
+            transition: var(--transition);
+        }
+
+        .search-modal.active .search-container {
+            transform: translateY(0);
+        }
+
+        .close-search {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: var(--dark-text);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .close-search:hover {
+            color: var(--accent-green);
+        }
+
+        .search-form {
+            display: flex;
+            margin-top: 20px;
+        }
+
+        .search-form input {
+            flex: 1;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 50px 0 0 50px;
+            background-color: rgba(0, 0, 0, 0.3);
+            color: var(--dark-text);
+            font-size: 1.1rem;
+        }
+
+        .search-form input::placeholder {
+            color: var(--dark-secondary);
+        }
+
+        .search-form button {
+            background: var(--accent-green);
+            color: white;
+            border: none;
+            padding: 0 25px;
+            border-radius: 0 50px 50px 0;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .search-form button:hover {
+            background: var(--accent-green-light);
+        }
+
+        /* Article Page Styles */
+        .article-page {
+            display: none;
+            padding: 2rem 10%;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .article-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .article-title {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.3;
+        }
+
+        .article-meta {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            color: var(--dark-secondary);
+            font-size: 1.05rem;
+            margin-bottom: 25px;
+        }
+
+        .article-featured-img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin: 2rem 0;
+            box-shadow: var(--shadow);
+        }
+
+        .article-content {
+            line-height: 1.8;
+            font-size: 1.1rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .article-content p {
+            margin-bottom: 1.5rem;
+        }
+
+        .article-content h2 {
+            font-size: 2.2rem;
+            margin: 2.5rem 0 1.5rem;
+            color: var(--accent-green);
+        }
+
+        .article-content h3 {
+            font-size: 1.7rem;
+            margin: 2rem 0 1.2rem;
+        }
+
+        .article-content blockquote {
+            border-left: 4px solid var(--accent-green);
+            padding: 20px 25px;
+            background-color: rgba(16, 185, 129, 0.08);
+            margin: 2rem 0;
+            font-style: italic;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .back-to-home {
+            display: inline-block;
+            margin: 2rem 0;
+            color: var(--accent-green);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+        }
+
+        .back-to-home:hover {
+            transform: translateX(-5px);
+        }
+
+        .back-to-home::before {
+            content: '← ';
+            margin-right: 5px;
+        }
+
+        /* Comments Section */
+        .comments-section {
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .comments-title {
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .comment-form {
+            background-color: var(--dark-card);
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 2.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            background-color: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--dark-text);
+            font-family: inherit;
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            background: linear-gradient(45deg, var(--accent-green), var(--accent-green-dark));
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1.05rem;
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(16, 185, 129, 0.4);
+        }
+
+        .comments-list {
+            list-style: none;
+        }
+
+        .comment-item {
+            background-color: var(--dark-card);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+
+        .comment-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .comment-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background-color: var(--accent-green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .comment-author {
+            font-weight: 600;
+            margin-right: 10px;
+        }
+
+        .comment-date {
+            color: var(--dark-secondary);
+            font-size: 0.9rem;
+        }
+
+        .comment-content {
+            line-height: 1.6;
+            color: var(--dark-secondary);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h1 {
+                font-size: 3.8rem;
+            }
+            
+            .ipl-title {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                flex-direction: column;
+                background-color: var(--dark-bg);
+                width: 80%;
+                height: calc(100vh - 70px);
+                padding: 30px;
+                transition: var(--transition);
+                box-shadow: -5px 0 15px rgba(0, 0, 0, 0.3);
+            }
+            
+            .nav-links.active {
+                right: 0;
+            }
+            
+            .nav-links li {
+                margin: 15px 0;
+            }
+            
+            .hero {
+                height: 80vh;
+            }
+            
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .hero p {
+                font-size: 1.3rem;
+            }
+            
+            .btn {
+                padding: 10px 25px;
+                font-size: 1rem;
+            }
+            
+            .btn-outline {
+                margin-left: 10px;
+            }
+            
+            .section-title {
+                font-size: 1.9rem;
+            }
+            
+            .grid, .analysis-grid, .spotlight-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .ipl-section {
+                padding: 2rem;
+            }
+            
+            .ipl-title {
+                font-size: 2.2rem;
+            }
+            
+            .countdown-number {
+                font-size: 2rem;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .newsletter-form input {
+                border-radius: 50px;
+                width: 100%;
+            }
+            
+            .newsletter-form button {
+                border-radius: 50px;
+                padding: 14px;
+                width: 100%;
+            }
+            
+            .article-title {
+                font-size: 2.8rem;
+            }
+            
+            .article-featured-img {
+                height: 350px;
+            }
+            
+            .article-page {
+                padding: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            nav {
+                padding: 1rem 3%;
+            }
+            
+            .logo {
+                font-size: 1.6rem;
+            }
+            
+            .nav-actions {
+                gap: 0.8rem;
+            }
+            
+            .search-btn, .dark-mode-toggle {
+                width: 35px;
+                height: 35px;
+                font-size: 1rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.15rem;
+            }
+            
+            .section-title {
+                font-size: 1.7rem;
+            }
+            
+            .card-title {
+                font-size: 1.35rem;
+            }
+            
+            .ipl-countdown {
+                gap: 0.5rem;
+                flex-wrap: wrap;
+            }
+            
+            .countdown-number {
+                font-size: 1.8rem;
+            }
+            
+            .countdown-label {
+                font-size: 0.75rem;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .article-title {
+                font-size: 2.3rem;
+            }
+            
+            .article-meta {
+                flex-direction: column;
+                gap: 8px;
+            }
+            
+            .article-featured-img {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav>
+        <a href="#" class="logo"><span class="logo-icon">🏏</span>Pro<span>Cricket</span> Insight</a>
+        <ul class="nav-links">
+            <li><a href="#" class="active">Home</a></li>
+            <li><a href="#news">News</a></li>
+            <li><a href="#ipl">IPL</a></li>
+            <li><a href="#analysis">Analysis</a></li>
+            <li><a href="#players">Players</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button class="search-btn" id="searchBtn">🔍</button>
+            <button class="dark-mode-toggle" id="darkModeToggle">🌙</button>
+            <button class="hamburger" id="hamburger">☰</button>
+        </div>
+    </nav>
+
+    <!-- Search Modal -->
+    <div class="search-modal" id="searchModal">
+        <div class="search-container">
+            <button class="close-search" id="closeSearch">✕</button>
+            <h2>Search Articles</h2>
+            <p>Find cricket news, analysis, and player spotlights</p>
+            <form class="search-form" id="searchForm">
+                <input type="text" placeholder="Search for articles..." id="searchInput">
+                <button type="submit">Search</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Home Page Content -->
+    <main id="homePage">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="breaking-badge">BREAKING NEWS</div>
+            <h1>India Clinches T20 World Cup in Thrilling Final Against Australia</h1>
+            <p>In a nail-biting finish at the Kensington Oval, India defeats Australia by 6 runs to claim their second T20 World Cup title after 17 years.</p>
+            <a href="#news" class="btn">Read Full Story</a>
+            <a href="#highlights" class="btn btn-outline">Match Highlights</a>
+        </section>
+
+        <!-- Latest News Section -->
+        <section class="container" id="news">
+            <div class="section-header">
+                <h2 class="section-title">Latest News</h2>
+                <a href="#news" class="view-all">View All</a>
+            </div>
+            <div class="grid" id="newsGrid">
+                <!-- News articles will be inserted here by JavaScript -->
+            </div>
+        </section>
+
+        <!-- IPL Special Section -->
+        <section class="container" id="ipl">
+            <div class="ipl-section">
+                <div class="ipl-content">
+                    <h2 class="ipl-title">IPL 2026: The Grand Return</h2>
+                    <p>The most anticipated cricket tournament is back with expanded teams, new rules, and bigger excitement. Get ready for 74 days of non-stop action!</p>
+                    <div class="ipl-countdown">
+                        <div class="countdown-item">
+                            <div class="countdown-number" id="days">45</div>
+                            <div class="countdown-label">Days</div>
+                        </div>
+                        <div class="countdown-item">
+                            <div class="countdown-number" id="hours">12</div>
+                            <div class="countdown-label">Hours</div>
+                        </div>
+                        <div class="countdown-item">
+                            <div class="countdown-number" id="minutes">30</div>
+                            <div class="countdown-label">Minutes</div>
+                        </div>
+                        <div class="countdown-item">
+                            <div class="countdown-number" id="seconds">15</div>
+                            <div class="countdown-label">Seconds</div>
+                        </div>
+                    </div>
+                    <a href="#ipl-news" class="btn">Full Schedule & Teams</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Content with Sidebar -->
+        <div class="container">
+            <div class="main-content">
+                <!-- Match Analysis Section -->
+                <section id="analysis">
+                    <div class="section-header">
+                        <h2 class="section-title">Match Analysis</h2>
+                        <a href="#analysis" class="view-all">View All</a>
+                    </div>
+                    <div class="analysis-grid">
+                        <div class="analysis-card">
+                            <h3 class="analysis-title">T20 World Cup Final: Tactical Masterclass</h3>
+                            <p class="analysis-content">Rohit Sharma's captaincy decisions and strategic bowling changes proved decisive in the final overs. Our expert breaks down the key moments that turned the game.</p>
+                        </div>
+                        <div class="analysis-card">
+                            <h3 class="analysis-title">Pitch Report: Kensington Oval</h3>
+                            <p class="analysis-content">The pitch offered assistance to spinners in the second innings, with variable bounce becoming a factor under lights. How teams adapted to these conditions made all the difference.</p>
+                        </div>
+                        <div class="analysis-card">
+                            <h3 class="analysis-title">Australia's Batting Collapse</h3>
+                            <p class="analysis-content">After a strong start, Australia lost 6 wickets for just 38 runs in the middle overs. Technical flaws against quality spin bowling exposed under pressure.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Sidebar -->
+                <aside class="sidebar">
+                    <div class="card">
+                        <h3 class="sidebar-title">Trending Now</h3>
+                        <ul class="trending-list">
+                            <li class="trending-item">
+                                <img src="https://placehold.co/70x70/1e293b/10b981?text=WC" alt="Trending" class="trending-img">
+                                <div class="trending-content">
+                                    <h4><a href="#article1">India's World Cup Victory Parade</a></h4>
+                                    <div class="trending-meta">2 hours ago</div>
+                                </div>
+                            </li>
+                            <li class="trending-item">
+                                <img src="https://placehold.co/70x70/1e293b/10b981?text=IPL" alt="Trending" class="trending-img">
+                                <div class="trending-content">
+                                    <h4><a href="#article2">IPL Auction: Top Buys & Surprises</a></h4>
+                                    <div class="trending-meta">5 hours ago</div>
+                                </div>
+                            </li>
+                            <li class="trending-item">
+                                <img src="https://placehold.co/70x70/1e293b/10b981?text=Player" alt="Trending" class="trending-img">
+                                <div class="trending-content">
+                                    <h4><a href="#article3">Jadeja's All-round Masterclass</a></h4>
+                                    <div class="trending-meta">8 hours ago</div>
+                                </div>
+                            </li>
+                            <li class="trending-item">
+                                <img src="https://placehold.co/70x70/1e293b/10b981?text=News" alt="Trending" class="trending-img">
+                                <div class="trending-content">
+                                    <h4><a href="#article4">BCCI Announces New Contracts</a></h4>
+                                    <div class="trending-meta">1 day ago</div>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="ad-banner">
+                        <div class="ad-text">Advertisement Space - Adsense Ready</div>
+                        <div style="margin-top: 10px; font-size: 0.85rem; color: var(--dark-secondary);">728x90 Banner</div>
+                    </div>
+
+                    <div class="card">
+                        <h3 class="sidebar-title">Categories</h3>
+                        <ul class="footer-links">
+                            <li><a href="#news">Breaking News</a></li>
+                            <li><a href="#analysis">Match Analysis</a></li>
+                            <li><a href="#players">Player Profiles</a></li>
+                            <li><a href="#ipl">IPL Coverage</a></li>
+                            <li><a href="#opinion">Opinion & Editorials</a></li>
+                            <li><a href="#stats">Stats & Records</a></li>
+                        </ul>
+                    </div>
+                </aside>
+            </div>
+        </div>
+
+        <!-- Player Spotlight Section -->
+        <section class="container" id="players">
+            <div class="section-header">
+                <h2 class="section-title">Player Spotlight</h2>
+                <a href="#players" class="view-all">View All</a>
+            </div>
+            <div class="spotlight-container">
+                <div class="player-card">
+                    <img src="https://placehold.co/300x400/1e293b/10b981?text=Virat+Kohli" alt="Virat Kohli" class="player-img">
+                    <div class="card-content">
+                        <h3 class="player-name">Virat Kohli</h3>
+                        <span class="player-team">India</span>
+                        <p>Match-winning 76 in the World Cup final cements his legacy as one of the greats.</p>
+                    </div>
+                    <div class="player-stats">
+                        <div class="stat-item"><span class="stat-label">Matches:</span> <span class="stat-value">115</span></div>
+                        <div class="stat-item"><span class="stat-label">Runs:</span> <span class="stat-value">4037</span></div>
+                        <div class="stat-item"><span class="stat-label">Avg:</span> <span class="stat-value">52.31</span></div>
+                    </div>
+                </div>
+                
+                <div class="player-card">
+                    <img src="https://placehold.co/300x400/1e293b/10b981?text=Jasprit+Bumrah" alt="Jasprit Bumrah" class="player-img">
+                    <div class="card-content">
+                        <h3 class="player-name">Jasprit Bumrah</h3>
+                        <span class="player-team">India</span>
+                        <p>3/21 in the final overs sealed the victory. The premier fast bowler in world cricket today.</p>
+                    </div>
+                    <div class="player-stats">
+                        <div class="stat-item"><span class="stat-label">Matches:</span> <span class="stat-value">67</span></div>
+                        <div class="stat-item"><span class="stat-label">Wickets:</span> <span class="stat-value">102</span></div>
+                        <div class="stat-item"><span class="stat-label">Econ:</span> <span class="stat-value">6.42</span></div>
+                    </div>
+                </div>
+                
+                <div class="player-card">
+                    <img src="https://placehold.co/300x400/1e293b/10b981?text=Hardik+Pandya" alt="Hardik Pandya" class="player-img">
+                    <div class="card-content">
+                        <h3 class="player-name">Hardik Pandya</h3>
+                        <span class="player-team">India</span>
+                        <p>Captaincy debut in T20 World Cup ends with trophy. All-round performance throughout the tournament.</p>
+                    </div>
+                    <div class="player-stats">
+                        <div class="stat-item"><span class="stat-label">Matches:</span> <span class="stat-value">78</span></div>
+                        <div class="stat-item"><span class="stat-label">Runs:</span> <span class="stat-value">1567</span></div>
+                        <div class="stat-item"><span class="stat-label">Wickets:</span> <span class="stat-value">98</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter Section -->
+        <section class="container">
+            <div class="newsletter">
+                <h2>Subscribe to Our Newsletter</h2>
+                <p>Get the latest cricket news, exclusive analysis, and expert opinions delivered straight to your inbox every week.</p>
+                <form class="newsletter-form" id="newsletterForm">
+                    <input type="email" placeholder="Your email address" required>
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Ad Section -->
+        <section class="container">
+            <div class="ad-banner">
+                <div class="ad-text">Advertisement Space - Adsense Ready</div>
+                <div style="margin-top: 10px; font-size: 0.85rem; color: var(--dark-secondary);">970x250 Banner</div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Article Pages (Hidden by Default) -->
+    <article id="article1" class="article-page">
+        <a href="#" class="back-to-home">Back to Home</a>
+        <header class="article-header">
+            <h1 class="article-title">India's Historic T20 World Cup Victory: A Night to Remember</h1>
+            <div class="article-meta">
+                <span>By Rohan Sharma</span>
+                <span>June 29, 2026</span>
+                <span>8 min read</span>
+            </div>
+            <img src="https://placehold.co/1000x500/0f172a/10b981?text=India+World+Cup+Celebration" alt="India celebrates T20 World Cup victory" class="article-featured-img">
+        </header>
+        <div class="article-content">
+            <p>The Kensington Oval in Barbados witnessed history on Sunday night as India ended their 17-year wait for a T20 World Cup title, defeating Australia by 6 runs in a final that will be remembered for generations. Under the lights, with pressure at its peak, the Indian team delivered a performance of grit, skill, and nerve that showcased why they remain one of cricket's most formidable sides.</p>
+            
+            <h2>The Road to the Final</h2>
+            <p>India's journey to the final was anything but smooth. Placed in a challenging group with Pakistan, South Africa, and England, the team showed remarkable resilience. After a narrow victory against Pakistan in their opening match, India faced setbacks with rain-affected games and tough opposition. However, the leadership of Hardik Pandya, in his first major tournament as captain, brought a new energy to the squad.</p>
+            
+            <blockquote>
+                "This victory belongs to every Indian who believed in us through the tough times. The wait is over!" - Hardik Pandya, Captain
+            </blockquote>
+            
+            <h2>The Final Showdown</h2>
+            <p>Batting first after winning the toss, India posted a competitive 176/7 in their 20 overs. Virat Kohli led the charge with a masterful 76 off 59 balls, while Suryakumar Yadav provided the late fireworks with a quickfire 32. The Australian chase started aggressively, with Travis Head and Mitchell Marsh taking the attack to the Indian bowlers.</p>
+            
+            <p>At 87/1 in the 10th over, Australia seemed in control. But the introduction of Ravindra Jadeja in the 11th over changed the momentum. His tight bowling and crucial wicket of Head triggered a collapse. Jasprit Bumrah's exceptional final over, conceding just 7 runs with the wicket of Pat Cummins, sealed the victory as Australia finished at 170/8.</p>
+            
+            <h2>Heroes of the Night</h2>
+            <p>While Kohli's batting and Bumrah's bowling grabbed headlines, the real hero was Ravindra Jadeja. His economical spell of 2/24 in 4 overs, including the crucial wickets of Head and Maxwell, earned him the Player of the Match award. His fielding, including a spectacular run-out of Glenn Maxwell, showcased his all-round brilliance.</p>
+            
+            <p>The victory sparked celebrations across India, with millions taking to the streets in the early hours of Monday morning. The team is scheduled to return to India on Tuesday for a victory parade in Mumbai.</p>
+            
+            <h2>What This Means for Indian Cricket</h2>
+            <p>This victory marks a new chapter in Indian cricket. With a young captain at the helm and a blend of experienced players and new talent, the future looks bright. The win also validates the BCCI's focus on developing T20 specialists and investing in grassroots cricket programs across the country.</p>
+            
+            <p>As the nation celebrates, the cricket world acknowledges India's return to the top of T20 cricket. For a country that lives and breathes cricket, this victory is more than just a trophy—it's a moment of national pride that will inspire generations to come.</p>
+        </div>
+        
+        <section class="comments-section">
+            <h2 class="comments-title">Comments (24)</h2>
+            <form class="comment-form" id="commentForm1">
+                <div class="form-group">
+                    <label for="name1">Name</label>
+                    <input type="text" id="name1" required>
+                </div>
+                <div class="form-group">
+                    <label for="email1">Email</label>
+                    <input type="email" id="email1" required>
+                </div>
+                <div class="form-group">
+                    <label for="comment1">Comment</label>
+                    <textarea id="comment1" required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Post Comment</button>
+            </form>
+            
+            <ul class="comments-list">
+                <li class="comment-item">
+                    <div class="comment-header">
+                        <div class="comment-avatar">AK</div>
+                        <div>
+                            <span class="comment-author">Ankit Kumar</span>
+                            <span class="comment-date">June 29, 2026 at 11:45 PM</span>
+                        </div>
+                    </div>
+                    <p class="comment-content">What a match! Jadeja proved once again why he's the ultimate big-match player. So proud to be an Indian tonight!</p>
+                </li>
+                <li class="comment-item">
+                    <div class="comment-header">
+                        <div class="comment-avatar">SJ</div>
+                        <div>
+                            <span class="comment-author">Sarah Johnson</span>
+                            <span class="comment-date">June 30, 2026 at 12:30 AM</span>
+                        </div>
+                    </div>
+                    <p class="comment-content">Congratulations India! A well-deserved victory. The team showed incredible composure under pressure. Bumrah's final over was pure class.</p>
+                </li>
+                <li class="comment-item">
+                    <div class="comment-header">
+                        <div class="comment-avatar">RK</div>
+                        <div>
+                            <span class="comment-author">Rahul Khanna</span>
+                            <span class="comment-date">June 30, 2026 at 1:15 AM</span>
+                        </div>
+                    </div>
+                    <p class="comment-content">Kohli's innings was vintage. At 37, he's still delivering when it matters most. This win means so much to his legacy.</p>
+                </li>
+            </ul>
+        </section>
+    </article>
+
+    <article id="article2" class="article-page">
+        <a href="#" class="back-to-home">Back to Home</a>
+        <header class="article-header">
+            <h1 class="article-title">IPL 2026 Auction: Records Shattered as Teams Build New Squads</h1>
+            <div class="article-meta">
+                <span>By Priya Mehta</span>
+                <span>July 15, 2026</span>
+                <span>10 min read</span>
+            </div>
+            <img src="https://placehold.co/1000x500/0f172a/10b981?text=IPL+Auction+2026" alt="IPL 2026 Auction" class="article-featured-img">
+        </header>
+        <div class="article-content">
+            <p>The cricketing world witnessed history at the IPL 2026 mega auction in Dubai as franchises spent a record ₹2,350 crores to build their squads for the expanded 10-team tournament. With two new franchises joining the league and an increased purse of ₹135 crores per team, the auction saw intense bidding wars, surprise buys, and strategic masterstrokes that will shape the competition for years to come.</p>
+            
+            <h2>Record-Breaking Buys</h2>
+            <p>The headline of the auction was the unprecedented price tag on young Indian pace sensation Prasidh Krishna, who was secured by the new Ahmedabad franchise for a staggering ₹24.8 crores, making him the most expensive player in IPL history. The 28-year-old's ability to consistently bowl at 145+ kmph and deliver in death overs proved irresistible to franchises.</p>
+            
+            <p>Not far behind was the bidding war for England's all-rounder Liam Livingstone, who went to Punjab Kings for ₹22.5 crores. His explosive batting and handy off-spin make him one of the most sought-after T20 players globally. The auction also saw remarkable faith in young talent, with 19-year-old Mumbai batter Sarfaraz Khan fetching ₹18.2 crores from Delhi Capitals.</p>
+            
+            <blockquote>
+                "This auction has completely reshaped the IPL landscape. The investment in young Indian talent shows franchises are thinking long-term." - Harsha Bhogle, Cricket Analyst
+            </blockquote>
+            
+            <h2>Strategic Shifts</h2>
+            <p>Chennai Super Kings, under the guidance of MS Dhoni in his final season as player, focused on building a balanced squad with emphasis on spin options for the Chennai pitches. They secured Afghanistan's mystery spinner Noor Ahmad for ₹14.5 crores and retained their core Indian players.</p>
+            
+            <p>Mumbai Indians, after two seasons without playoffs, went all-in on pace bowling, acquiring Jofra Archer (returning from injury) for ₹16.8 crores and pairing him with Jasprit Bumrah. Their strategy clearly targets the powerplay and death overs where they've struggled recently.</p>
+            
+            <p>The new franchises - Ahmedabad Warriors and Pune Superstars - made strategic entries. Ahmedabad built around Indian players with Prasidh Krishna, Shubman Gill, and Rinku Singh forming the core, while Pune went global with a mix of Australian stars and emerging Indian talent.</p>
+            
+            <h2>Surprises and Snubs</h2>
+            <p>The auction had its share of surprises. Former Indian captain Virat Kohli was released by Royal Challengers Bangalore in a shocking move, only to be bought back by them for ₹18 crores after a moderate bidding war. This strategic release allowed RCB to free up significant purse space before reacquiring their marquee player.</p>
+            
+            <p>On the other hand, several established stars faced rejection. Kieron Pollard, Dinesh Karthik, and Bhuvneshwar Kumar went unsold, signaling a shift towards younger players and specialized T20 skills. The auction committee noted that franchises are now prioritizing specific skill sets over big names.</p>
+            
+            <h2>Impact on Team Dynamics</h2>
+            <p>With squads now finalized, the focus shifts to team chemistry and coaching strategies. The two-month window before the tournament begins in March 2026 will be crucial for new combinations to gel. Captains like Hardik Pandya (Mumbai Indians), Shreyas Iyer (Kolkata Knight Riders), and the newly appointed Ruturaj Gaikwad (Chennai Super Kings) will have their leadership tested immediately.</p>
+            
+            <p>The expanded format means 74 matches over 75 days, with each team playing 14 league games. The top five teams will qualify for the playoffs, adding more stakes to every match. Broadcasters expect viewership to break previous records, with the tournament now reaching over 1 billion fans globally.</p>
+            
+            <p>As franchises finalize their coaching staff and support teams, all eyes are on pre-season camps in the UAE and Australia. For fans, the wait until March will be agonizing, but the auction has already delivered drama worthy of the IPL brand. The stage is set for the biggest edition yet of cricket's most exciting league.</p>
+        </div>
+        
+        <section class="comments-section">
+            <h2 class="comments-title">Comments (18)</h2>
+            <form class="comment-form" id="commentForm2">
+                <div class="form-group">
+                    <label for="name2">Name</label>
+                    <input type="text" id="name2" required>
+                </div>
+                <div class="form-group">
+                    <label for="email2">Email</label>
+                    <input type="email" id="email2" required>
+                </div>
+                <div class="form-group">
+                    <label for="comment2">Comment</label>
+                    <textarea id="comment2" required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Post Comment</button>
+            </form>
+            
+            <ul class="comments-list">
+                <li class="comment-item">
+                    <div class="comment-header">
+                        <div class="comment-avatar">VM</div>
+                        <div>
+                            <span class="comment-author">Vikram Malhotra</span>
+                            <span class="comment-date">July 15, 2026 at 8:20 PM</span>
+                        </div>
+                    </div>
+                    <p class="comment-content">Shocked that Pollard went unsold! His experience would have been valuable for any team. IPL is becoming too focused on youth.</p>
+                </li>
+                <li class="comment-item">
+                    <div class="comment-header">
+                        <div class="comment-avatar">AP</div>
+                        <div>
+                            <span class="comment-author">Anjali Patel</span>
+                            <span class="comment-date">July 15, 2026 at 9:45 PM</span>
+                        </div>
+                    </div>
+                    <p class="comment-content">Ahmedabad making Prasidh the most expensive player ever is a bold move. Hope he delivers under that pressure!</p>
+                </li>
+                <li class="comment-item">
+                    <div class="comment-header">
+                        <div class="comment-avatar">TS</div>
+                        <div>
+                            <span class="comment-author">Tom Smith</span>
+                            <span class="comment-date">July 16, 2026 at 12:10 AM</span>
+                        </div>
+                    </div>
+                    <p class="comment-content">As an English fan, thrilled to see Livingstone get this recognition. He's been outstanding in T20 leagues worldwide.</p>
+                </li>
+            </ul>
+        </section>
+    </article>
+
+    <article id="article3" class="article-page">
+        <a href="#" class="back-to-home">Back to Home</a>
+        <header class="article-header">
+            <h1 class="article-title">Ravindra Jadeja: The Ultimate Big-Match Player</h1>
+            <div class="article-meta">
+                <span>By Arjun Reddy</span>
+                <span>June 30, 2026</span>
+                <span>7 min read</span>
+            </div>
+            <img src="https://placehold.co/1000x500/0f172a/10b981?text=Jadeja+World+Cup+Final" alt="Ravindra Jadeja celebrating wicket" class="article-featured-img">
+        </header>
+        <div class="article-content">
+            <p>In the pantheon of cricket's greatest all-rounders, few have mastered the art of delivering on the biggest stage quite like Ravindra Jadeja. His match-winning performance in the T20 World Cup final against Australia—claiming crucial wickets, executing run-outs with precision, and maintaining exceptional economy under pressure—cemented his reputation as India's ultimate big-match player. At 35, when many athletes begin to decline, Jadeja continues to elevate his game when it matters most.</p>
+            
+            <h2>The Complete Package</h2>
+            <p>Jadeja's value to the Indian team transcends conventional statistics. While his bowling figures of 2/24 in the final tell part of the story, his true impact lies in intangibles: the pressure he builds with relentless accuracy, his fielding that saves 15-20 runs per match, and his lower-order batting that has rescued India from precarious positions countless times.</p>
+            
+            <p>What sets Jadeja apart is his versatility across formats. In Tests, he's a frontline spinner who has mastered the art of bowling long, probing spells on turning tracks. In ODIs, he's the perfect middle-over bowler who builds pressure before the death. In T20s, his ability to bowl at the death with variations—sliders, slower balls, and yorkers—makes him invaluable. His fielding, often in the crucial point or cover positions, is simply world-class.</p>
+            
+            <blockquote>
+                "Jadeja doesn't just play cricket; he understands the game at a deeper level. His cricketing brain is his greatest asset." - Rahul Dravid, Indian Coach
+            </blockquote>
+            
+            <h2>Evolution of a Champion</h2>
+            <p>Jadeja's journey hasn't been without challenges. Early in his career, inconsistency with the bat and occasional lapses in bowling accuracy led to periods out of the team. But his dedication to improvement has been remarkable. Working closely with bowling coaches to refine his action and spending hours in the nets has transformed him into the complete package we see today.</p>
+            
+            <p>His batting evolution is particularly noteworthy. Once considered a tailender, Jadeja now averages over 40 in ODIs and has developed a reputation for finishing games. His ability to clear the boundary with ease while maintaining a strike rate above 130 makes him a genuine all-rounder rather than just a bowler who can bat.</p>
+            
+            <h2>Big-Match Temperament</h2>
+            <p>Statistics reveal Jadeja's remarkable consistency in high-pressure matches. In ICC tournaments since 2019, he maintains an economy rate of 6.84 in T20s and 4.92 in ODIs—significantly better than his overall career figures. In knockout matches, his average drops to 28.3 with the ball and rises to 42.7 with the bat, demonstrating his ability to elevate his performance when stakes are highest.</p>
+            
+            <p>The World Cup final showcased this perfectly. With Australia cruising at 87/1, captain Hardik Pandya turned to Jadeja in the 11th over. His first ball trapped Travis Head plumb in front. Two overs later, his direct hit ran out Glenn Maxwell. In his final over, with Australia needing 22 to win, he conceded just 8 runs while taking the wicket of Marcus Stoinis. This wasn't luck—it was calculated execution under extreme pressure.</p>
+            
+            <h2>Leadership and Influence</h2>
+            <p>Beyond his on-field contributions, Jadeja has emerged as a vital voice in the dressing room. His experience, tactical understanding, and calm demeanor make him an invaluable mentor to younger players. During tense moments in matches, television cameras often capture him providing clear, concise advice to teammates—a sign of his growing leadership role.</p>
+            
+            <p>As India transitions to a new generation of leaders with Hardik Pandya at the helm, Jadeja's presence provides crucial stability. His understanding of different conditions, opposition strengths and weaknesses, and match situations is a resource that benefits the entire team.</p>
+            
+            <h2>The Road Ahead</h2>
+            <p>With the T20 World Cup victory secured, Jadeja has hinted that the upcoming Champions Trophy might be his final ICC tournament. While fans hope he continues playing for years, his legacy is already secure. He has redefined what it means to be an all-rounder in modern cricket—not just contributing in multiple departments, but excelling when the spotlight burns brightest.</p>
+            
+            <p>In an era dominated by specialists, Jadeja stands as a testament to the enduring value of the complete cricketer. His performances on cricket's grandest stages have earned him a place among India's all-time greats. For a player who began as a raw talent from Gujarat, his journey to becoming India's clutch performer is nothing short of inspirational.</p>
+        </div>
+        
+        <section class="comments-section">
+            <h2 class="comments-title">Comments (31)</h2>
+            <form class="comment-form" id="commentForm3">
+                <div class="form-group">
+                    <label for="name3">Name</label>
+                    <input type="text" id="name3" required>
+                </div>
+                <div class="form-group">
+                    <label for="email3">Email</label>
+                    <input type="email" id="email3" required>
+                </div>
+                <div class="form-group">
+                    <label for="comment3">Comment</label>
+                    <textarea id="comment3" required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Post Comment</button>
+            </form>
+            
+            <ul class="comments-list">
+                <li class="comment-item">
+                    <div class="comment-header">
+                        <div class="comment-avatar">RK</div>
+                        <div>
+                            <span class="comment-author">Rahul Krishnan</span>
+                            <span class="comment-date">June 30, 2026 at 10:15 PM</span>
+                        </div>
+                    </div>
+                    <p class="comment-content">Jaddu is simply the best all-rounder India has ever produced. His fielding alone is worth his place in the team!</p>
+                </li>
+                <li class="comment-item">
+                    <div class="comment-header">
+                        <div class="comment-avatar">MJ</div>
+                        <div>
+                            <span class="comment-author">Michael Jones</span>
+                            <span class="comment-date">July 1, 2026 at 12:30 AM</span>
+                        </div>
+                    </div>
+                    <p class="comment-content">As an Australian fan, I have to admit Jadeja won them the match. His direct hit to run out Maxwell was game-changing.</p>
+                </li>
+                <li class="comment-item">
+                    <div class="comment-header">
+                        <div class="comment-avatar">SP</div>
+                        <div>
+                            <span class="comment-author">Sneha Patel</span>
+                            <span class="comment-date">July 1, 2026 at 8:45 AM</span>
+                        </div>
+                    </div>
+                    <p class="comment-content">I've watched Jadeja since his U-19 days. His dedication to improving every aspect of his game is what makes him special. True champion!</p>
+                </li>
+            </ul>
+        </section>
+    </article>
+
+    <article id="article4" class="article-page">
+        <a href="#" class="back-to-home">Back to Home</a>
+        <header class="article-header">
+            <h1 class="article-title">BCCI Announces New Central Contracts with Focus on Workload Management</h1>
+            <div class="article-meta">
+                <span>By Vikram Singh</span>
+                <span>July 5, 2026</span>
+                <span>6 min read</span>
+            </div>
+            <img src="https://placehold.co/1000x500/0f172a/10b981?text=BCCI+Press+Conference" alt="BCCI Press Conference" class="article-featured-img">
+        </header>
+        <div class="article-content">
+            <p>In a landmark move aimed at balancing India's packed international schedule with player longevity, the Board of Control for Cricket in India (BCCI) has announced a revised central contract system that introduces mandatory rest periods, enhanced compensation, and specialized support staff for contracted players. The new framework, effective from the 2026-27 season, represents the most significant overhaul of player management policies in over a decade.</p>
+            
+            <h2>Four-Tier Structure with Enhanced Benefits</h2>
+            <p>The revised contract system maintains the four-tier structure (A+, A, B, C) but introduces substantial increases in retainership fees. Players in the A+ category will now receive ₹12 crores annually (up from ₹7 crores), while A, B, and C category players will see increases of 40-60% across the board. The contracts also include performance bonuses for ICC tournaments, series wins against top-ranked teams, and individual milestones.</p>
+            
+            <p>"This revision acknowledges the increased demands on our players in the modern cricket landscape," said BCCI Secretary Jay Shah during the press conference in Mumbai. "We're committed to ensuring our athletes are compensated fairly while implementing structures that protect their long-term health and performance."</p>
+            
+            <h2>Workload Management Framework</h2>
+            <p>The most significant change comes in the form of a mandatory workload management policy. Under the new system:</p>
+            
+            <ul>
+                <li>Players will be required to take a minimum 25-day break after every 90 days of continuous cricket</li>
+                <li>No player can participate in more than 70% of India's matches in a calendar year without special exemption</li>
+                <li>Players aged 35+ will have personalized workload plans developed by a committee of medical experts</li>
+                <li>Franchises in the IPL must release centrally contracted players for national duty at least 15 days before international series</li>
+            </ul>
+            
+            <blockquote>
+                "Player welfare cannot be compromised for short-term gains. This policy ensures our stars remain fresh and injury-free for the most important contests." - Dr. Ashok Rajgopal, BCCI Medical Committee Chairman
+            </blockquote>
+            
+            <h2>New Player Categories</h2>
+            <p>The BCCI has introduced two specialized categories within the contract system:</p>
+            
+            <p><strong>White-Ball Specialists:</strong> Players who excel in limited-overs formats but aren't regular Test selections will receive contracts focused on ODI and T20I commitments. This category aims to develop depth in India's limited-overs squads while managing workloads effectively.</p>
+            
+            <p><strong>Emerging Players:</strong> A new pathway for U-23 talents who show exceptional promise. These players will receive ₹1 crore annual retainership with access to national team facilities and coaching, creating a structured transition to senior cricket.</p>
+            
+            <h2>Enhanced Support Systems</h2>
+            <p>Beyond financial compensation, the new contracts include comprehensive support systems:</p>
+            
+            <ul>
+                <li>Personalized nutritionists and physiotherapists for A+ category players</li>
+                <li>Annual mental health assessments and access to sports psychologists</li>
+                <li>Career transition programs for retiring players, including coaching certifications and administrative training</li>
+                <li>Enhanced insurance coverage including post-retirement healthcare benefits</li>
+            </ul>
+            
+            <h2>Player Reactions</h2>
+            <p>The announcement has been welcomed by current and former players alike. Virat Kohli, speaking after the press conference, said: "This shows the BCCI understands the physical and mental demands of modern cricket. The workload management aspect is particularly important for extending careers."</p>
+            
+            <p>Former captain Anil Kumble added: "The focus on emerging players and white-ball specialists will strengthen India's bench strength. This is a forward-thinking approach that balances immediate needs with long-term planning."</p>
+            
+            <h2>Implementation Challenges</h2>
+            <p>While the policy has been praised in principle, questions remain about implementation. The packed international calendar, with overlapping series and the IPL, presents scheduling challenges. Franchise owners have expressed concerns about player availability, though the BCCI has assured them of collaborative planning.</p>
+            
+            <p>The policy also faces the challenge of subjective decisions regarding workload exemptions. The BCCI has formed an independent committee comprising former players, coaches, and medical experts to oversee these decisions transparently.</p>
+            
+            <h2>Looking Ahead</h2>
+            <p>As cricket continues to evolve with new formats and increased commercial pressures, the BCCI's revised contract system represents an important step toward sustainable player management. By prioritizing athlete welfare while recognizing their commercial value, the board aims to maintain India's competitive edge while safeguarding the health of its cricketing assets.</p>
+            
+            <p>The first test of this new system will come during India's upcoming tour of Australia and the home season against England. How effectively the workload management policies are implemented will determine whether this becomes a model for other cricket boards or remains an ambitious but challenging framework.</p>
+        </div>
+        
+        <section class="comments-section">
+            <h2 class="comments-title">Comments (15)</h2>
+            <form class="comment-form" id="commentForm4">
+                <div class="form-group">
+                    <label for="name4">Name</label>
+                    <input type="text" id="name4" required>
+                </div>
+                <div class="form-group">
+                    <label for="email4">Email</label>
+                    <input type="email" id="email4" required>
+                </div>
+                <div class="form-group">
+                    <label for="comment4">Comment</label>
+                    <textarea id="comment4" required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Post Comment</button>
+            </form>
+            
+            <ul class="comments-list">
+                <li class="comment-item">
+                    <div class="comment-header">
+                        <div class="comment-avatar">AG</div>
+                        <div>
+                            <span class="comment-author">Amit Gupta</span>
+                            <span class="comment-date">July 5, 2026 at 6:30 PM</span>
+                        </div>
+                    </div>
+                    <p class="comment-content">About time! Indian players have been overworked for years. Hope this actually gets implemented properly.</p>
+                </li>
+                <li class="comment-item">
+                    <div class="comment-header">
+                        <div class="comment-avatar">RS</div>
+                        <div>
+                            <span class="comment-author">Rajesh Sharma</span>
+                            <span class="comment-date">July 5, 2026 at 7:45 PM</span>
+                        </div>
+                    </div>
+                    <p class="comment-content">The increased pay is good, but I'm more happy about the workload management. We need our players fresh for important series.</p>
+                </li>
+                <li class="comment-item">
+                    <div class="comment-header">
+                        <div class="comment-avatar">KL</div>
+                        <div>
+                            <span class="comment-author">Kevin Lewis</span>
+                            <span class="comment-date">July 6, 2026 at 12:20 AM</span>
+                        </div>
+                    </div>
+                    <p class="comment-content">As an English fan, I wish ECB would implement something similar. Player burnout is a global issue in cricket.</p>
+                </li>
+            </ul>
+        </section>
+    </article>
+
+    <article id="article5" class="article-page">
+        <a href="#" class="back-to-home">Back to Home</a>
+        <header class="article-header">
+            <h1 class="article-title">The Rise of Women's Cricket: How the Game is Transforming Globally</h1>
+            <div class="article-meta">
+                <span>By Neha Sharma</span>
+                <span>July 10, 2026</span>
+                <span>9 min read</span>
+            </div>
+            <img src="https://placehold.co/1000x500/0f172a/10b981?text=Women%27s+Cricket+World+Cup" alt="Women's Cricket World Cup" class="article-featured-img">
+        </header>
+        <div class="article-content">
+            <p>When Harmanpreet Kaur's Indian women's team takes the field against Australia at Lord's in the upcoming Women's Cricket World Cup final, they'll be participating in more than just a cricket match—they'll be part of a global movement that's fundamentally transforming the sport. Women's cricket is experiencing unprecedented growth, with record viewership, professional contracts, and grassroots participation signaling a new era for the game.</p>
+            
+            <h2>Breaking Records</h2>
+            <p>The numbers tell a compelling story. The 2025 Women's T20 World Cup final between India and Australia attracted 1.2 billion viewers globally, surpassing the men's T20 World Cup final viewership for the first time. Domestic leagues are following suit—the Women's Premier League (WPL) in India sold out all its matches in 2026, with the final at Ahmedabad's Narendra Modi Stadium drawing a crowd of 110,000, setting a new world record for women's cricket attendance.</p>
+            
+            <p>Commercial interest has surged accordingly. The WPL media rights sold for ₹951 crores for five years, while team franchises in the league are now valued at over ₹300 crores on average. Global brands that previously focused exclusively on men's cricket are now investing heavily in women's teams and tournaments, recognizing both the commercial potential and social impact.</p>
+            
+            <blockquote>
+                "We're not just playing cricket anymore; we're inspiring a generation of young girls to believe they can achieve anything." - Smriti Mandhana, Indian Women's Team Vice-Captain
+            </blockquote>
+            
+            <h2>Professionalization of the Sport</h2>
+            <p>The most significant change has been the professionalization of women's cricket. Cricket boards worldwide have introduced full-time contracts, professional training facilities, and support staff comparable to men's teams. The BCCI now offers women central contracts with retainership fees up to ₹3 crores annually, while match fees for international games have been equalized with the men's team for the first time.</p>
+            
+            <p>This professional approach extends to coaching and development. Former international stars like Jhulan Goswami and Anjum Chopra now serve as specialized coaches for batting, bowling, and fielding. Sports science departments work with players on strength conditioning, injury prevention, and recovery protocols tailored specifically for female athletes.</p>
+            
+            <h2>Grassroots Revolution</h2>
+            <p>At the grassroots level, participation numbers are soaring. In India alone, female cricket registrations have increased by 300% since 2020, with over 200,000 girls now playing the sport formally. Schools across the country are introducing cricket programs specifically for girls, supported by initiatives like the BCCI's "Cricket for All" program that provides equipment and coaching in underserved communities.</p>
+            
+            <p>Similar trends are visible globally. The England and Wales Cricket Board (ECB) reports that girls' cricket participation has doubled in the last three years, while Cricket Australia's "Women's Cricket Pathway" has created clear progression routes from school cricket to the national team.</p>
+            
+            <h2>Changing Perceptions</h2>
+            <p>Perhaps the most profound transformation is in public perception. Women cricketers are no longer seen as novelties but as elite athletes deserving of respect and recognition. Media coverage has evolved from tokenistic reporting to in-depth analysis of technique, strategy, and performance. Commentators and analysts now discuss women's cricket with the same seriousness previously reserved for men's games.</p>
+            
+            <p>Social media has played a crucial role in this shift. Players like Shafali Verma, Sophie Ecclestone, and Amelia Kerr have millions of followers, using their platforms to showcase their personalities, training regimes, and lives beyond cricket. This visibility has humanized the athletes while building dedicated fan bases.</p>
+            
+            <h2>Challenges Remain</h2>
+            <p>Despite remarkable progress, challenges persist. Pay disparity remains significant in many countries outside the top cricketing nations. Infrastructure gaps exist, with many women's teams still lacking dedicated practice facilities and medical support. Media coverage, while improved, still doesn't match the volume and prominence given to men's cricket in most regions.</p>
+            
+            <p>The playing schedule also presents challenges. Women's teams often have fewer international matches compared to men's teams, limiting opportunities for competitive experience. The ICC has addressed this by announcing an expanded Women's Championship with more fixtures, but implementation will take time.</p>
+            
+            <h2>The Road Ahead</h2>
+            <p>The future looks bright. The ICC has announced plans for a Women's IPL-style global league by 2028, featuring city-based franchises from cricketing nations. Broadcasters are investing in dedicated women's cricket channels and streaming services. Equipment manufacturers are developing gear specifically designed for female players, addressing long-standing issues with ill-fitting equipment.</p>
+            
+            <p>Most importantly, young girls now have visible role models. When 10-year-old Priya in Mumbai watches Harmanpreet Kaur hit a six on television, she sees possibility where previous generations saw barriers. This cultural shift—where cricket is increasingly viewed as a sport for everyone—is perhaps the most significant victory of all.</p>
+            
+            <p>As the women's game continues its upward trajectory, it's not just transforming cricket—it's redefining what's possible in sports. The boundary between men's and women's cricket is blurring, not in terms of competition, but in terms of respect, investment, and opportunity. And that's a victory worth celebrating.</p>
+        </div>
+        
+        <section class="comments-section">
+            <h2 class="comments-title">Comments (27)</h2>
+            <form class="comment-form" id="commentForm5">
+                <div class="form-group">
+                    <label for="name5">Name</label>
+                    <input type="text" id="name5" required>
+                </div>
+                <div class="form-group">
+                    <label for="email5">Email</label>
+                    <input type="email" id="email5" required>
+                </div>
+                <div class="form-group">
+                    <label for="comment5">Comment</label>
+                    <textarea id="comment5" required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Post Comment</button>
+            </form>
+            
+            <ul class="comments-list">
+                <li class="comment-item">
+                    <div class="comment-header">
+                        <div class="comment-avatar">AD</div>
+                        <div>
+                            <span class="comment-author">Ananya Desai</span>
+                            <span class="comment-date">July 10, 2026 at 5:15 PM</span>
+                        </div>
+                    </div>
+                    <p class="comment-content">As a young girl who plays cricket, this gives me so much hope. I dream of playing for India one day!</p>
+                </li>
+                <li class="comment-item">
+                    <div class="comment-header">
+                        <div class="comment-avatar">JR</div>
+                        <div>
+                            <span class="comment-author">James Robertson</span>
+                            <span class="comment-date">July 10, 2026 at 7:30 PM</span>
+                        </div>
+                    </div>
+                    <p class="comment-content">The growth of women's cricket in Australia has been incredible to witness. The Matildas effect has definitely helped other women's sports too.</p>
+                </li>
+                <li class="comment-item">
+                    <div class="comment-header">
+                        <div class="comment-avatar">MK</div>
+                        <div>
+                            <span class="comment-author">Meera Kapoor</span>
+                            <span class="comment-date">July 11, 2026 at 9:45 AM</span>
+                        </div>
+                    </div>
+                    <p class="comment-content">I took my daughter to a WPL match last season. Seeing women play at that level inspired her more than any men's match ever could. Thank you for this article!</p>
+                </li>
+            </ul>
+        </section>
+    </article>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-grid">
+            <div class="footer-col footer-about">
+                <h3>ProCricket Insight</h3>
+                <p>Your premier destination for in-depth cricket coverage, expert analysis, and exclusive insights from the world of cricket. We bring you closer to the game you love.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook">f</a>
+                    <a href="#" aria-label="Twitter">t</a>
+                    <a href="#" aria-label="Instagram">i</a>
+                    <a href="#" aria-label="YouTube">y</a>
+                </div>
+            </div>
+            
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#news">Latest News</a></li>
+                    <li><a href="#ipl">IPL Coverage</a></li>
+                    <li><a href="#analysis">Match Analysis</a></li>
+                    <li><a href="#players">Player Profiles</a></li>
+                    <li><a href="#contact">Contact Us</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h3>Categories</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Breaking News</a></li>
+                    <li><a href="#">Match Reports</a></li>
+                    <li><a href="#">Opinion & Editorials</a></li>
+                    <li><a href="#">Stats & Records</a></li>
+                    <li><a href="#">Videos & Highlights</a></li>
+                    <li><a href="#">Interviews</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h3>Newsletter</h3>
+                <p>Subscribe to our newsletter for weekly updates</p>
+                <form class="newsletter-form" style="display: flex; margin-top: 15px;">
+                    <input type="email" placeholder="Your email" style="padding: 10px; border-radius: 20px 0 0 20px; border: none; width: 70%;">
+                    <button type="submit" style="border-radius: 0 20px 20px 0; background: var(--accent-green); color: white; border: none; padding: 0 15px; cursor: pointer;">➤</button>
+                </form>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2026 ProCricket Insight. All rights reserved. | Designed with ❤️ for Cricket Fans</p>
+        </div>
+    </footer>
+
+    <script>
+        // DOM Elements
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.querySelector('.nav-links');
+        const searchBtn = document.getElementById('searchBtn');
+        const searchModal = document.getElementById('searchModal');
+        const closeSearch = document.getElementById('closeSearch');
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        const homePage = document.getElementById('homePage');
+        const articles = document.querySelectorAll('.article-page');
+        const backToHomeLinks = document.querySelectorAll('.back-to-home');
+        const newsletterForm = document.getElementById('newsletterForm');
+        const commentForms = document.querySelectorAll('.comment-form');
+        
+        // Navigation Toggle
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            hamburger.textContent = navLinks.classList.contains('active') ? '✕' : '☰';
+        });
+        
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                hamburger.textContent = '☰';
+            });
+        });
+        
+        // Search Modal
+        searchBtn.addEventListener('click', () => {
+            searchModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        
+        closeSearch.addEventListener('click', () => {
+            searchModal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        });
+        
+        // Close search modal when clicking outside
+        searchModal.addEventListener('click', (e) => {
+            if (e.target === searchModal) {
+                searchModal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+        
+        // Search form submission
+        document.getElementById('searchForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            alert(`Searching for: "${searchTerm}"\n\nIn a real implementation, this would filter articles.`);
+            searchModal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        });
+        
+        // Dark Mode Toggle
+        // Note: We're not using localStorage as per requirements, so dark mode won't persist on refresh
+        let isDarkMode = true; // Default is dark mode
+        darkModeToggle.addEventListener('click', () => {
+            isDarkMode = !isDarkMode;
+            document.body.classList.toggle('dark-mode', isDarkMode);
+            darkModeToggle.textContent = isDarkMode ? '🌙' : '☀️';
+        });
+        
+        // Article Navigation
+        document.querySelectorAll('.card-title a, .trending-content a, .view-all').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const href = e.target.tagName === 'A' ? e.target.getAttribute('href') : e.target.closest('a').getAttribute('href');
+                
+                // Show article page based on href
+                if (href.includes('article1')) showArticle('article1');
+                else if (href.includes('article2')) showArticle('article2');
+                else if (href.includes('article3')) showArticle('article3');
+                else if (href.includes('article4')) showArticle('article4');
+                else if (href.includes('article5')) showArticle('article5');
+                else if (href === '#') showHomePage();
+            });
+        });
+        
+        // Back to home links
+        backToHomeLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                showHomePage();
+            });
+        });
+        
+        function showArticle(articleId) {
+            homePage.style.display = 'none';
+            articles.forEach(article => {
+                article.style.display = article.id === articleId ? 'block' : 'none';
+            });
+            window.scrollTo(0, 0);
+        }
+        
+        function showHomePage() {
+            homePage.style.display = 'block';
+            articles.forEach(article => {
+                article.style.display = 'none';
+            });
+            window.scrollTo(0, 0);
+        }
+        
+        // Newsletter Form
+        newsletterForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = newsletterForm.querySelector('input[type="email"]').value;
+            alert(`Thank you for subscribing!\nWe'll send updates to: ${email}`);
+            newsletterForm.reset();
+        });
+        
+        // Comment Forms
+        commentForms.forEach(form => {
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = form.querySelector('input[type="text"]').value;
+                const comment = form.querySelector('textarea').value;
+                
+                // Create new comment element
+                const commentItem = document.createElement('li');
+                commentItem.className = 'comment-item';
+                commentItem.innerHTML = `
+                    <div class="comment-header">
+                        <div class="comment-avatar">${name.charAt(0).toUpperCase()}</div>
+                        <div>
+                            <span class="comment-author">${name}</span>
+                            <span class="comment-date">Just now</span>
+                        </div>
+                    </div>
+                    <p class="comment-content">${comment}</p>
+                `;
+                
+                // Add to comments list
+                const commentsList = form.nextElementSibling;
+                commentsList.insertBefore(commentItem, commentsList.firstChild);
+                
+                // Reset form
+                form.reset();
+                alert('Comment posted successfully!');
+            });
+        });
+        
+        // Smooth Scrolling for Anchor Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                if (this.getAttribute('href') === '#') return;
+                
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#search') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Generate News Articles
+        const newsGrid = document.getElementById('newsGrid');
+        const newsArticles = [
+            {
+                id: 'article1',
+                category: 'World Cup',
+                title: 'India Clinches T20 World Cup in Thrilling Final Against Australia',
+                excerpt: 'In a nail-biting finish at the Kensington Oval, India defeats Australia by 6 runs to claim their second T20 World Cup title after 17 years.',
+                author: 'Rohan Sharma',
+                date: 'June 29, 2026',
+                image: 'https://placehold.co/300x200/1e293b/10b981?text=World+Cup+Final'
+            },
+            {
+                id: 'article2',
+                category: 'IPL',
+                title: 'IPL 2026 Auction: Records Shattered as Teams Build New Squads',
+                excerpt: 'Franchises spent a record ₹2,350 crores at the mega auction in Dubai, with Prasidh Krishna becoming the most expensive player in IPL history.',
+                author: 'Priya Mehta',
+                date: 'July 15, 2026',
+                image: 'https://placehold.co/300x200/1e293b/10b981?text=IPL+Auction'
+            },
+            {
+                id: 'article3',
+                category: 'Analysis',
+                title: 'Ravindra Jadeja: The Ultimate Big-Match Player',
+                excerpt: 'How Jadeja\'s all-round performance in the World Cup final cemented his legacy as India\'s most reliable player in high-pressure situations.',
+                author: 'Arjun Reddy',
+                date: 'June 30, 2026',
+                image: 'https://placehold.co/300x200/1e293b/10b981?text=Jadeja+Analysis'
+            },
+            {
+                id: 'article4',
+                category: 'BCCI',
+                title: 'BCCI Announces New Central Contracts with Focus on Workload Management',
+                excerpt: 'Revised contract system introduces mandatory rest periods, enhanced compensation, and specialized support staff for contracted players.',
+                author: 'Vikram Singh',
+                date: 'July 5, 2026',
+                image: 'https://placehold.co/300x200/1e293b/10b981?text=BCCI+News'
+            },
+            {
+                id: 'article5',
+                category: 'Women\'s Cricket',
+                title: 'The Rise of Women\'s Cricket: How the Game is Transforming Globally',
+                excerpt: 'Record viewership, professional contracts, and grassroots participation signal a new era for women\'s cricket worldwide.',
+                author: 'Neha Sharma',
+                date: 'July 10, 2026',
+                image: 'https://placehold.co/300x200/1e293b/10b981?text=Women%27s+Cricket'
+            },
+            {
+                id: 'article3',
+                category: 'Player Profile',
+                title: 'Virat Kohli: Age is Just a Number as King Returns to Form',
+                excerpt: 'At 37, Kohli silences critics with match-winning 76 in World Cup final, proving he remains one of cricket\'s greatest batters.',
+                author: 'Rahul Verma',
+                date: 'June 30, 2026',
+                image: 'https://placehold.co/300x200/1e293b/10b981?text=Kohli+Profile'
+            }
+        ];
+        
+        newsArticles.forEach(article => {
+            const articleCard = document.createElement('div');
+            articleCard.className = 'card';
+            articleCard.innerHTML = `
+                <img src="${article.image}" alt="${article.title}" class="card-img">
+                <div class="card-content">
+                    <span class="card-category">${article.category}</span>
+                    <h3 class="card-title"><a href="#${article.id}">${article.title}</a></h3>
+                    <p class="card-excerpt">${article.excerpt}</p>
+                    <div class="card-meta">
+                        <span>${article.author}</span>
+                        <span>${article.date}</span>
+                    </div>
+                </div>
+            `;
+            newsGrid.appendChild(articleCard);
+        });
+        
+        // Initialize with home page visible
+        showHomePage();
+    </script>
+</body>
+</html>
